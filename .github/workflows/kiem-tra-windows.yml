@@ -1,6 +1,7 @@
 name: Kiểm tra trên Windows
 on:
   push:
+    paths-ignore: ['README.md']
   workflow_dispatch:
 permissions:
   contents: read

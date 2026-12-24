@@ -6,25 +6,21 @@ Thầy cô chỉ cần **nói với AI** mình muốn gì. AI tự làm ra:
 - 🎬 **Video giảng bài**: đồ thị và hình vẽ chuyển động, giọng đọc tiếng Việt Bắc/Trung/Nam, phụ đề.
 - 📊 **Slide PowerPoint** có trò chơi (dùng kèm bộ MinPPTX nhà trường phát).
 
-## Bắt đầu (chỉ làm một lần)
+## Cách dùng
 
-**1.** Mở ứng dụng AI **trên máy tính** (loại được phép chạy lệnh và tạo file trên máy, ví dụ Claude Code, Codex, Antigravity, Cursor). Trang chat trên web như chatgpt.com thì không cài được.
+**1.** Mở ứng dụng AI **trên máy tính** (loại được phép chạy lệnh và tạo file trên máy, ví dụ Claude Code, Codex, Antigravity, Cursor). Trang chat trên web như chatgpt.com thì không dùng được.
 
-**2.** Chép nguyên đoạn dưới đây, dán vào ô chat và gửi:
+**2.** Chép câu dưới đây, dán vào ô chat, viết tiếp điều mình muốn rồi gửi:
 
 ```text
-Tôi là giáo viên Toán, không rành công nghệ. Hãy làm giúp tôi từ đầu đến cuối:
-1. Tải https://github.com/ndthanh308/Teaching-With-AI/archive/refs/heads/main.zip
-   rồi giải nén để các file nằm ngay trong thư mục C:\TroLyToan
-2. Đọc file C:\TroLyToan\AGENTS.md và làm đúng theo đó, kể cả phần cài đặt.
-3. Cài xong thì báo cho tôi biết bằng tiếng Việt dễ hiểu.
+Làm theo hướng dẫn ở https://github.com/ndthanh308/Teaching-With-AI giúp tôi:
 ```
 
-**3.** AI hỏi xin phép thì bấm **Cho phép** (Allow). Lần đầu mất khoảng 10 đến 30 phút tuỳ mạng. Máy cần Windows 64-bit và còn trống ít nhất 6 GB.
+Lần nào cũng dùng đúng câu này. **Lần đầu** AI tự cài đặt, mất khoảng 10 đến 30 phút tuỳ mạng; AI hỏi xin phép thì bấm **Cho phép** (Allow). Máy cần Windows 64-bit và còn trống ít nhất 6 GB.
 
-## Những lần sau
+**3.** Kết quả nằm trong thư mục **De thi va video** trên màn hình.
 
-Mở ứng dụng AI, chọn thư mục `C:\TroLyToan`, rồi nói bình thường. Nếu ứng dụng không cho chọn thư mục, thêm câu: *"Đọc C:\TroLyToan\AGENTS.md rồi làm giúp tôi:"*
+## Ví dụ điều muốn làm
 
 **Ra đề**
 > Tạo đề kiểm tra giữa kỳ 1 Toán 12, chương đạo hàm và vectơ, 90 phút, 4 mã đề, có ma trận và đáp án.
@@ -39,8 +35,6 @@ Mở ứng dụng AI, chọn thư mục `C:\TroLyToan`, rồi nói bình thườ
 **Sửa lại**
 > Câu 5 khó quá, đổi câu dễ hơn. · Giọng đọc chậm lại một chút. · Bỏ cảnh thứ ba.
 
-Kết quả nằm trong thư mục **De thi va video** trên màn hình.
-
 ## Thầy cô nhớ giúp
 
 - **Luôn đọc duyệt đề trước khi in.** Máy có tự tính lại đáp án, nhưng AI vẫn có thể sai.
@@ -49,6 +43,15 @@ Kết quả nằm trong thư mục **De thi va video** trên màn hình.
 - Gặp trục trặc, cứ nói với AI: *"Bị lỗi rồi, em kiểm tra và sửa giúp"*.
 
 ---
+
+## Hướng dẫn dành cho AI
+
+Bạn là AI đang giúp một giáo viên không rành công nghệ. Tự làm hết phần kỹ thuật trên máy Windows của thầy cô, đừng bắt thầy cô gõ lệnh.
+
+1. Nếu **đã có** `C:\TroLyToan\AGENTS.md`: đọc file đó và làm theo.
+2. Nếu **chưa có**: tải https://github.com/ndthanh308/Teaching-With-AI/archive/refs/heads/main.zip, giải nén sao cho các file nằm ngay trong `C:\TroLyToan` (không lồng thêm thư mục `Teaching-With-AI-main`), rồi đọc `C:\TroLyToan\AGENTS.md` và làm theo, kể cả phần cài đặt.
+3. Làm tiếp điều thầy cô yêu cầu. Nếu thầy cô chưa nói muốn gì thì hỏi: ra đề, làm video hay làm slide.
+4. Nếu bạn không chạy được lệnh trên máy này, nói thẳng với thầy cô là cần ứng dụng AI cài trên máy tính, đừng giả vờ đã làm.
 
 <details>
 <summary>Dành cho người rành kỹ thuật</summary>
