@@ -1,5 +1,4 @@
 ﻿# Bộ cài cho Windows. Không cần quyền quản trị, không đụng tới phần mềm khác trên máy.
-param([switch]$KhongTaoLoiTat)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -14,7 +13,17 @@ function Dung($chu) { Write-Host "`nLỖI: $chu" -ForegroundColor Red; exit 1 }
 function DungBan { (Test-Path $Pixi) -and ((Get-FileHash $Pixi -Algorithm SHA256).Hash -eq $Ma) }
 
 if (-not [Environment]::Is64BitOperatingSystem) { Dung 'Cần Windows 64-bit.' }
-if ($Goc -match 'OneDrive') { Write-Host 'LƯU Ý: thư mục đang nằm trong OneDrive, sẽ đồng bộ vài GB lên mạng. Nên chuyển sang C:\TroLyToan.' -ForegroundColor Yellow }
+if ($Goc -match '[^\x21-\x7E]|OneDrive') {
+    # Giọng đọc không chạy được khi đường dẫn có dấu tiếng Việt, nên tự chép sang chỗ chuẩn (không xoá, không đè bài đã soạn)
+    $Dich = 'C:\TroLyToan'
+    Write-Host "Thư mục hiện tại có dấu, có khoảng trắng hoặc nằm trong OneDrive. Tự chuyển sang $Dich và cài ở đó."
+    New-Item -ItemType Directory -Force $Dich | Out-Null
+    Get-ChildItem -LiteralPath $Goc -Force | Where-Object { $_.Name -notin '.git', '.pixi', '.congcu', 'san-pham', 'du-an' } |
+        ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $Dich -Recurse -Force }
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Dich 'cai-dat.ps1')
+    if ($LASTEXITCODE -eq 0) { Write-Host "Từ nay làm việc trong thư mục $Dich" -ForegroundColor Green }
+    exit $LASTEXITCODE
+}
 $Trong = (Get-PSDrive -Name $Goc.Substring(0, 1)).Free / 1GB
 if ($Trong -lt 6) { Dung ("Ổ đĩa chỉ còn {0:N1} GB trống, cần ít nhất 6 GB." -f $Trong) }
 
@@ -40,13 +49,11 @@ Write-Host '[3/3] Tải giọng đọc tiếng Việt và chạy thử...'
 & (Join-Path $Goc 'chay.bat') kiem-tra
 if ($LASTEXITCODE -ne 0) { Dung 'Chạy thử chưa đạt, xem thông báo phía trên.' }
 
-if (-not $KhongTaoLoiTat) {
-    $ManHinh = [Environment]::GetFolderPath('Desktop')
-    $w = New-Object -ComObject WScript.Shell
-    $l = $w.CreateShortcut((Join-Path $ManHinh 'De thi va video.lnk'))
-    $l.TargetPath = Join-Path $Goc 'san-pham'
-    $l.Save()
-    Write-Host 'Đã tạo lối tắt "De thi va video" trên màn hình.'
-}
+$ManHinh = [Environment]::GetFolderPath('Desktop')
+$w = New-Object -ComObject WScript.Shell
+$l = $w.CreateShortcut((Join-Path $ManHinh 'De thi va video.lnk'))
+$l.TargetPath = Join-Path $Goc 'san-pham'
+$l.Save()
+Write-Host 'Đã tạo lối tắt "De thi va video" trên màn hình.'
 Write-Host "`nCÀI ĐẶT XONG." -ForegroundColor Green
 exit 0

@@ -28,7 +28,10 @@ jobs:
         shell: powershell
         run: |
           powershell -NoProfile -ExecutionPolicy Bypass -File "$env:THU_MUC\cai-dat.ps1"
-          exit $LASTEXITCODE
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          # đường dẫn có dấu: bộ cài phải tự chuyển sang C:\TroLyToan
+          if (-not (Test-Path 'C:\TroLyToan\.congcu\giong\DA_TAI_XONG')) { exit 1 }
+          "THU_MUC=C:\TroLyToan" >> $env:GITHUB_ENV
       - name: Thử phá đề thi
         shell: powershell
         run: |

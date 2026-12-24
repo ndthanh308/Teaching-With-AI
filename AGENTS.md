@@ -11,7 +11,7 @@ Người dùng là giáo viên Toán Việt Nam, **không rành công nghệ**, 
 
 ## Cài đặt (làm một lần)
 Nếu chưa có `.congcu\pixi.exe` hoặc `.pixi`:
-1. Bộ này phải nằm ở thư mục ngắn, không dấu, ngoài OneDrive: `C:\TroLyToan`. Đang ở chỗ khác thì chuyển về đó trước.
+1. Bộ này phải nằm ở thư mục ngắn, không dấu, ngoài OneDrive: `C:\TroLyToan`. Đang ở chỗ khác thì chuyển về đó trước (bộ cài cũng tự chép sang nếu thấy đường dẫn có dấu); từ đó chỉ làm việc trong `C:\TroLyToan`.
 2. Chạy (tải khoảng 2 GB, đặt thời gian chờ ít nhất 30 phút):
    `powershell -NoProfile -ExecutionPolicy Bypass -File C:\TroLyToan\cai-dat.ps1`
 3. Thấy `CÀI ĐẶT XONG` là được. Lỗi mạng thì chạy lại, phần đã tải được giữ nguyên.
