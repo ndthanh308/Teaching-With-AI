@@ -1,0 +1,60 @@
+ten: 'Video thu kho'
+tieu_de: 'Ứng dụng tích phân'
+giong: nam-bac
+mau: toi
+ty_le: doc
+ten_kenh: 'Toán thầy cô'
+canh:
+  - loai: mo_dau
+    tieu_de: 'Diện tích hình phẳng giới hạn bởi hai đồ thị hàm số bất kỳ'
+    phu_de: 'Toán 12, bài 4'
+    doc: 'Làm sao tính được diện tích một hình cong?'
+  - loai: do_thi
+    tieu_de: 'Vùng giữa hai đường'
+    ham: [{ten: f, bieu_thuc: 'x**2'}, {ten: g, bieu_thuc: 'x + 2'}]
+    x: [-3, 4]
+    y: [-1, 7]
+    buoc:
+      - {ve: [{ham: f}, {ham: g}], hien: '$y=x^2$ và $y=x+2$', doc: 'Hai đồ thị cắt nhau tại hai điểm.'}
+      - {ve: [{vung: {ham: g, den: f, tu: -1, toi: 2}}], hien: '$S=\displaystyle\int_{-1}^{2}\left|x+2-x^2\right|dx=\dfrac92$', nhan: true, doc: 'Diện tích phần tô màu bằng chín phần hai.'}
+  - loai: do_thi
+    tieu_de: 'Tiệm cận'
+    ham: '(2*x+1)/(x-1)'
+    x: [-4, 6]
+    y: [-4, 8]
+    buoc:
+      - {ve: [{ham: f1}, {tiem_can_dung: 1}, {tiem_can_ngang: 2}], hien: '$y=\dfrac{2x+1}{x-1}$', doc: 'Đồ thị có hai đường tiệm cận.'}
+  - loai: noi_dung
+    tieu_de: 'Rất nhiều dòng để thử trôi chữ'
+    buoc:
+      - {hien: 'Dòng 1 dài dài để xem chữ có tự xuống dòng đúng hay không khi khung hình hẹp như điện thoại.', doc: 'Dòng một.'}
+      - {hien: '$\begin{cases}x+y=5\\x-y=1\end{cases}\Leftrightarrow\begin{cases}x=3\\y=2\end{cases}$', doc: 'Dòng hai.'}
+      - {hien: '$\left(\dfrac{a^2+b^2}{c}\right)^2+\sqrt{\dfrac{x+1}{x-1}}+\displaystyle\sum_{k=1}^{n}k^2=\dfrac{n(n+1)(2n+1)}{6}+\int_0^1 e^x\,dx$', doc: 'Dòng ba.'}
+      - {hien: 'Dòng 4 với $\overrightarrow{AB}\cdot\overrightarrow{CD}=0$, giảm 50% giá, 100\$ và a & b.', doc: 'Dòng bốn.'}
+      - {hien: 'Dòng 5 nói thêm về điều kiện của ẩn số trong bài toán thực tế.', doc: 'Dòng năm.'}
+      - {hien: 'Dòng 6 tiếp tục giải thích kết quả vừa tìm được ở trên.', doc: 'Dòng sáu.'}
+      - {hien: 'Dòng 7 và đây là lúc các dòng đầu phải trôi đi nhường chỗ.', doc: 'Dòng bảy.'}
+      - {hien: 'Dòng 8 vẫn phải nằm gọn trong khung hình, không đè lên tiêu đề.', doc: 'Dòng tám.'}
+      - {hien: '$x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$', nhan: true, doc: 'Kết quả cuối cùng.'}
+  - loai: hinh
+    tieu_de: 'Đường tròn ngoại tiếp'
+    diem: {O: [0, 0], A: [-1.732, -1], B: [1.732, -1], C: [0, 2]}
+    buoc:
+      - {ve: [{diem: 'A B C O'}, {doan: 'AB BC CA'}, {tron: [O, 2], mau: phu}], hien: 'Tam giác đều $ABC$ nội tiếp $(O)$.', doc: 'Tam giác A B C nội tiếp đường tròn tâm O.'}
+      - {ve: [{goc: 'ACB', mau: nhan}, {vecto: 'OA', mau: dung}, {ghi: ['BC', '$a$']}], hien: '$R=\dfrac{a\sqrt3}{3}$', nhan: true, doc: 'Bán kính bằng a căn ba trên ba.'}
+  - loai: trac_nghiem
+    cau_hoi: 'Một câu hỏi thực tế khá dài: người ta cắt ở bốn góc của một tấm bìa hình vuông cạnh $12$ cm bốn hình vuông bằng nhau rồi gập thành hộp không nắp. Thể tích lớn nhất của hộp bằng bao nhiêu?'
+    A: '$128\ \mathrm{cm}^3$, khi cạnh hình vuông cắt đi bằng $2$ cm'
+    B: '$64\ \mathrm{cm}^3$'
+    C: '$\dfrac{256}{3}\ \mathrm{cm}^3$'
+    D: '$144\ \mathrm{cm}^3$'
+    dap_an: A
+    giai: '$V=x(12-2x)^2$, $V''=0\Leftrightarrow x=2$, $V=128$.'
+    dem_nguoc: 1
+    doc: 'Mời các em chọn đáp án.'
+    doc_giai: 'Đáp án là A.'
+  - loai: tu_viet
+    file: 'kiem-thu/canh_rieng.py'
+    buoc:
+      - {doc: 'Hình lập phương xoay thành hình tròn.'}
+      - {doc: 'Đây là cảnh tự viết.'}

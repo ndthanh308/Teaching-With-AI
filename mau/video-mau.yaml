@@ -1,0 +1,51 @@
+# Kịch bản mẫu: có đủ các loại cảnh. "hien" là chữ trên màn hình (LaTeX trong $...$),
+# "doc" là lời đọc, viết hoàn toàn bằng chữ như thầy cô nói.
+ten: 'Video mau'
+tieu_de: 'Cực trị của hàm số'
+giong: nu-nam        # nu-nam | nam-nam | nu-bac | nam-bac | nu-trung | nam-trung (giới tính - miền)
+mau: sang            # sang | toi | bang (bảng phấn)
+ty_le: ngang         # ngang (YouTube, máy chiếu) | doc (TikTok, Zalo)
+ten_kenh: ''
+canh:
+  - loai: mo_dau
+    tieu_de: 'Cực trị của hàm số'
+    phu_de: 'Toán 12'
+    doc: 'Vì sao đỉnh đồi luôn là nơi mặt đất nằm ngang? Câu trả lời chính là bài học hôm nay: cực trị của hàm số.'
+  - loai: do_thi
+    tieu_de: 'Quan sát đồ thị'
+    ham: [{ten: f, bieu_thuc: 'x**3 - 3*x'}]
+    x: [-3, 3]
+    y: [-4, 4]
+    buoc:
+      - {ve: [{ham: f}], hien: '$y=x^3-3x$', doc: 'Đây là đồ thị của hàm số y bằng x mũ ba trừ ba x.'}
+      - {ve: [{diem: [-1, 2, '$(-1;2)$']}, {tiep_tuyen: {x0: -1}}], hien: 'Tiếp tuyến tại điểm cao nhất **nằm ngang**.', doc: 'Tại điểm cao nhất, tiếp tuyến nằm ngang, nghĩa là đạo hàm bằng không.'}
+      - {ve: [{diem: [1, -2, '$(1;-2)$']}], hien: '$f''(-1)=f''(1)=0$', nhan: true, doc: 'Điểm thấp nhất cũng vậy. Đạo hàm tại trừ một và tại một đều bằng không.'}
+  - loai: noi_dung
+    tieu_de: 'Quy tắc tìm cực trị'
+    buoc:
+      - {hien: '**Bước 1.** Tìm tập xác định và tính $f''(x)$.', doc: 'Bước một, tìm tập xác định và tính đạo hàm.'}
+      - {hien: '**Bước 2.** Tìm các điểm mà $f''(x)=0$ hoặc $f''(x)$ không xác định.', doc: 'Bước hai, tìm các điểm mà đạo hàm bằng không hoặc không xác định.'}
+      - {hien: '**Bước 3.** Lập bảng biến thiên và kết luận.', doc: 'Bước ba, lập bảng biến thiên rồi kết luận.'}
+      - {hien: '$y''=3x^2-3=0 \Leftrightarrow x=\pm 1$', nhan: true, doc: 'Với hàm số vừa rồi, ta được x bằng một hoặc x bằng trừ một.'}
+  - loai: hinh
+    tieu_de: 'Ứng dụng: hình chóp $S.ABCD$'
+    diem: {A: [0, 0, 0], B: [3, 0, 0], C: [3, 3, 0], D: [0, 3, 0], S: [0, 0, 3]}
+    buoc:
+      - {ve: [{diem: 'A B C D S'}, {doan: 'BC CD SB SC SD'}, {net_dut: 'AB AD SA'}], hien: 'Đáy $ABCD$ là hình vuông, $SA\perp(ABCD)$.', doc: 'Cho hình chóp S A B C D có đáy là hình vuông, S A vuông góc với đáy.'}
+      - {ve: [{to_mau: 'SBC', mau: nhan}, {goc_vuong: 'SAB'}, {ghi: ['SA', '$h$']}], hien: '$V=\dfrac13 S_{ABCD}\cdot SA$', nhan: true, doc: 'Thể tích bằng một phần ba diện tích đáy nhân chiều cao.'}
+  - loai: trac_nghiem
+    cau_hoi: 'Hàm số $y=x^3-3x$ đạt cực đại tại điểm nào?'
+    A: '$x=1$'
+    B: '$x=-1$'
+    C: '$x=0$'
+    D: '$x=2$'
+    dap_an: B
+    giai: '$y''$ đổi dấu từ $+$ sang $-$ khi qua $x=-1$.'
+    dem_nguoc: 3
+    doc: 'Đố các em: hàm số này đạt cực đại tại điểm nào?'
+    doc_giai: 'Đáp án là B. Đạo hàm đổi dấu từ dương sang âm khi qua điểm trừ một.'
+  - loai: ket
+    tieu_de: 'Ghi nhớ'
+    buoc:
+      - {hien: 'Đạo hàm đổi dấu từ $+$ sang $-$: **cực đại**.', doc: 'Đạo hàm đổi dấu từ dương sang âm là cực đại.'}
+      - {hien: 'Đạo hàm đổi dấu từ $-$ sang $+$: **cực tiểu**.', doc: 'Từ âm sang dương là cực tiểu. Chúc các em học tốt.'}

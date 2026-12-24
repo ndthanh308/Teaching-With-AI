@@ -1,0 +1,67 @@
+name: Kiểm tra trên Windows
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cai-va-chay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ten: thu-muc-chuan, thu_muc: 'C:\TroLyToan'}
+          - {ten: thu-muc-co-dau, thu_muc: 'C:\Thầy Cô\Trợ lý Toán'}
+    name: ${{ matrix.ten }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      THU_MUC: ${{ matrix.thu_muc }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chép vào thư mục như trên máy thầy cô
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force $env:THU_MUC | Out-Null
+          Copy-Item -Recurse -Force "$env:GITHUB_WORKSPACE\*" $env:THU_MUC
+      - name: Cài đặt
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File "$env:THU_MUC\cai-dat.ps1"
+          exit $LASTEXITCODE
+      - name: Thử phá đề thi
+        shell: powershell
+        run: |
+          Set-Location $env:THU_MUC
+          .\chay.bat python kiem-thu\thu_de.py
+          exit $LASTEXITCODE
+      - name: Thử công thức
+        shell: powershell
+        run: |
+          Set-Location $env:THU_MUC
+          .\chay.bat python kiem-thu\thu_cong_thuc.py
+          exit $LASTEXITCODE
+      - name: Video khó
+        shell: powershell
+        run: |
+          Set-Location $env:THU_MUC
+          .\chay.bat video kiem-thu\video-kho.yaml --nhap
+          exit $LASTEXITCODE
+      - name: Video mẫu Full HD
+        shell: powershell
+        run: |
+          Set-Location $env:THU_MUC
+          Measure-Command { .\chay.bat video mau\video-mau.yaml | Out-Host } | Select-Object TotalSeconds
+          if (-not (Test-Path 'san-pham\video\video-mau\video-mau.mp4')) { exit 1 }
+      - name: Gom kết quả
+        if: always()
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\kq" | Out-Null
+          Get-ChildItem -Recurse "$env:THU_MUC\san-pham" -Include *.docx,*.mp4,*.srt,soi-loi*.png,thu-cong-thuc.png | Where-Object FullName -NotMatch '\\tam\\' | Copy-Item -Destination "$env:GITHUB_WORKSPACE\kq"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ket-qua-${{ matrix.ten }}
+          path: kq
+          retention-days: 5

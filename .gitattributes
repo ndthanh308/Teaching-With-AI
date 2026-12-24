@@ -1,0 +1,4 @@
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.ttf binary
+pixi.lock text eol=lf linguist-generated=true

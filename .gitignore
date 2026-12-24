@@ -1,0 +1,7 @@
+.pixi/
+.congcu/
+san-pham/
+du-an/
+__pycache__/
+media/
+.DS_Store

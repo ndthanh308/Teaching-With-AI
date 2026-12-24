@@ -1,0 +1,23 @@
+[workspace]
+name = "tro-ly-giao-vien-toan"
+channels = ["conda-forge"]
+platforms = ["win-64", "osx-arm64"]
+
+[dependencies]
+python = "3.13.*"
+manim = "0.22.*"
+pandoc = "3.*"
+ffmpeg = "*"
+matplotlib-base = "*"
+sympy = "*"
+python-docx = "*"
+pillow = "*"
+pyyaml = "*"
+lxml = "*"
+tomlkit = "<0.14"  # thư viện giọng đọc cần bản này
+
+[pypi-dependencies]
+edge-tts = "*"
+vieneu = "==3.9.1"
+typst = "*"
+python-pptx = "*"
